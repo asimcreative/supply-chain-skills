@@ -1,0 +1,85 @@
+{
+  "name": "supply-chain-skills",
+  "title": "Supply Chain Skills",
+  "headline": "procurement and supply chain work: finding suppliers, writing purchase orders, setting reorder points and safety stock, and working out landed cost",
+  "description": "Supply chain and procurement agent skills: suppliers, POs, inventory",
+  "intro": "Supply Chain Skills is a free, open-source collection of 17 agent skills for procurement, purchasing and inventory work: finding and vetting suppliers, comparing quotes, writing purchase orders, measuring lead times, setting reorder points and safety stock, and working out landed cost for imported goods. Each skill is a SKILL.md file that teaches an agent the questions to ask, the order of work, the formulas and the traps for one supply chain task. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.",
+  "audience": "For buyers, purchasing and operations staff, small business owners who import stock, and anyone who has been handed the job of keeping goods in stock without a supply chain team behind them. You get skills that turn a vague need into a supplier shortlist, put quotes on a like-for-like basis, write purchase orders a supplier cannot misread, measure the lead time you really get, set reorder points with safety stock, and show the full cost of an imported unit. The agent prepares, calculates and drafts; you approve every order, message and payment.",
+  "notice": "Duty rates, import taxes, customs rules, sanctions lists and trade terms differ by country and change over time. These skills explain methods; they do not give legal, tax or customs advice. Check the official sources and confirm with a licensed customs broker, accountant or lawyer before acting.",
+  "accent": "#1d4a5c",
+  "category": "productivity",
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "skills",
+    "supply-chain",
+    "supply-chain-management",
+    "procurement",
+    "purchasing",
+    "supplier-management",
+    "purchase-order",
+    "inventory-management",
+    "reorder-point",
+    "safety-stock",
+    "landed-cost",
+    "lead-time",
+    "incoterms",
+    "eoq",
+    "importing",
+    "logistics"
+  ],
+  "tryFirst": [
+    {
+      "problem": "We keep running out of stock. When should I reorder, and how much safety stock do I need?",
+      "skill": "reorder-point-calculator"
+    },
+    {
+      "problem": "My supplier price is 5.00 a unit. What does each unit really cost once it reaches my warehouse?",
+      "skill": "landed-cost-calculator"
+    },
+    {
+      "problem": "I have three supplier quotes in different currencies and trade terms. Which one is actually cheapest?",
+      "skill": "rfq-quote-comparison"
+    },
+    {
+      "problem": "The supplier says 30 days but our orders always take longer. What is our real lead time?",
+      "skill": "lead-time-tracker"
+    },
+    {
+      "problem": "FOB, CIF, EXW, DDP: which trade term should I put on my order?",
+      "skill": "incoterms-selection"
+    },
+    {
+      "problem": "I need a manufacturer for a new product and do not know where to start or who to trust.",
+      "skill": "supplier-sourcing-shortlist"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do you calculate a reorder point?",
+      "a": "Reorder point = average daily demand x average lead time in days + safety stock. Measure demand and lead time from your own records, and compare the reorder point with inventory position (on hand plus on order, minus stock already promised), not stock on hand alone."
+    },
+    {
+      "q": "How do you calculate safety stock?",
+      "a": "A common formula is safety stock = z x the square root of (lead time x demand variance + average demand squared x lead time variance), where z comes from the service level you choose, for example about 1.65 for 95%. Higher service levels and less reliable suppliers both need more safety stock."
+    },
+    {
+      "q": "What is landed cost?",
+      "a": "Landed cost is the full cost of getting a unit to your warehouse: the supplier price plus freight, insurance, duty, non-recoverable import taxes, customs brokerage, port and handling charges, inland delivery and bank costs. Shared costs are split across products by weight, volume or value, whichever drives that cost."
+    },
+    {
+      "q": "What is the difference between FOB and CIF?",
+      "a": "Under both Incoterms rules, risk passes to the buyer once the goods are on board the ship at the port of shipment. Under CIF the seller also pays freight and minimum insurance to the destination port, while under FOB the buyer arranges and pays those."
+    },
+    {
+      "q": "What is the economic order quantity (EOQ) formula?",
+      "a": "EOQ is the square root of (2 x yearly demand x cost per order / holding cost per unit per year). It balances ordering cost against holding cost, and in practice is rounded to carton multiples, supplier minimums and price breaks."
+    },
+    {
+      "q": "What is a three-way match in purchasing?",
+      "a": "A three-way match compares the purchase order, the goods receipt and the supplier invoice before payment. You pay for no more than the quantity accepted at no more than the agreed price, and hold any invoice that does not match until the difference is explained."
+    }
+  ]
+}

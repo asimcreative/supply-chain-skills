@@ -1,0 +1,16 @@
+{
+  "name": "supply-chain-skills",
+  "description": "Procurement and supply chain work: finding suppliers, writing purchase orders, setting reorder points and safety stock, and working out landed cost. 17 skills.",
+  "owner": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "plugins": [
+    {
+      "name": "supply-chain-skills",
+      "source": "./",
+      "description": "Procurement and supply chain work: finding suppliers, writing purchase orders, setting reorder points and safety stock, and working out landed cost. 17 skills.",
+      "category": "productivity"
+    }
+  ]
+}

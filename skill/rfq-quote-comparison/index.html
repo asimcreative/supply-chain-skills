@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFQ Template and Supplier Quote Comparison: free agent skill | Supply Chain Skills</title>
+<meta name="description" content="Writes a request for quotation that makes suppliers price the same thing on the same terms, then normalises the replies into a like-for-like table of...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/supply-chain-skills/skill/rfq-quote-comparison/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Supply Chain Skills">
+<meta property="og:title" content="RFQ Template and Supplier Quote Comparison: free agent skill | Supply Chain Skills">
+<meta property="og:description" content="Writes a request for quotation that makes suppliers price the same thing on the same terms, then normalises the replies into a like-for-like table of delivered cost per unit, payment terms, lead time...">
+<meta property="og:url" content="https://asimcreative.github.io/supply-chain-skills/skill/rfq-quote-comparison/">
+<meta property="og:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Supply Chain Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4a5c'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/supply-chain-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"RFQ Template and Supplier Quote Comparison","name":"RFQ Template and Supplier Quote Comparison","description":"Writes a request for quotation that makes suppliers price the same thing on the same terms, then normalises the replies into a like-for-like table of delivered cost per unit, payment terms, lead time and exceptions. Use when someone says \"write an RFQ\", \"compare these quotes\", \"which quote is cheapest\", \"supplier quotes are all different\", or has three PDFs with different units, currencies and Incoterms.","url":"https://asimcreative.github.io/supply-chain-skills/skill/rfq-quote-comparison/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"rfq quote comparison, supply-chain, supply-chain-management, procurement, purchasing, supplier-management","isPartOf":{"@type":"CreativeWork","name":"Supply Chain Skills","url":"https://asimcreative.github.io/supply-chain-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/supply-chain-skills/skill/rfq-quote-comparison/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Supply Chain Skills","item":"https://asimcreative.github.io/supply-chain-skills/"},{"@type":"ListItem","position":2,"name":"RFQ Template and Supplier Quote Comparison","item":"https://asimcreative.github.io/supply-chain-skills/skill/rfq-quote-comparison/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Supply Chain Skills</a> / RFQ Template and Supplier Quote Comparison</nav>
+<h1>RFQ Template and Supplier Quote Comparison</h1>
+<p>Writes a request for quotation that makes suppliers price the same thing on the same terms, then normalises the replies into a like-for-like table of delivered cost per unit, payment terms, lead time and exceptions. Use when someone says &quot;write an RFQ&quot;, &quot;compare these quotes&quot;, &quot;which quote is cheapest&quot;, &quot;supplier quotes are all different&quot;, or has three PDFs with different units, currencies and Incoterms.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/supply-chain-skills/blob/main/skills/rfq-quote-comparison/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> Duty rates, import taxes, customs rules, sanctions lists and trade terms differ by country and change over time. These skills explain methods; they do not give legal, tax or customs advice. Check the official sources and confirm with a licensed customs broker, accountant or lawyer before acting.</p>
+<div class="layout">
+<article class="skill">
+<p>Three quotes rarely price the same thing. One is per piece ex works, one is per carton delivered, one leaves out tooling and quotes in another currency. Comparing the headline numbers picks the wrong supplier. This skill fixes the problem at both ends: a request for quotation (RFQ) that forces a common format, and a comparison method that converts whatever comes back into one basis.</p>
+<h2 id="before-writing-the-rfq">Before writing the RFQ</h2>
+<p>Collect from the user:</p>
+<ul><li>The specification or drawing, with its revision number. Every supplier must quote the same revision.</li><li>Quantities to price. Ask for two or three breaks, for example the first order, a typical order and the yearly volume, so price steps become visible.</li><li>The delivery term you want quoted. Pick one Incoterms rule and one named place for all suppliers (see the incoterms-selection skill), or ask for two fixed ones, such as FOB at the port of loading and DAP at the user's warehouse.</li><li>Currency for the quote, and how long the price must stay valid.</li><li>Packaging and labelling needs, inspection plan, and documents needed for import.</li><li>Deadline for replies and the person who answers questions. All questions and answers should go to every supplier, so nobody gains from asking.</li></ul>
+<h2 id="rfq-structure">RFQ structure</h2>
+<pre><code class="language-text">1. About us and the purpose of this request (two lines)
+2. Item list: part number, description, drawing revision, unit of measure
+3. Quantities to price: break 1, break 2, break 3
+4. Commercial basis: Incoterms rule and named place, currency, validity
+5. Price form: unit price per break, one-time costs (tooling, moulds, setup,
+   samples), packaging cost if separate, and any surcharges
+6. Lead time: samples, first order, repeat orders, counted from PO or deposit
+7. Payment terms proposed
+8. Minimum order quantity and order multiples (carton or pallet quantity)
+9. Quality: inspection, defect handling, warranty
+10. Exceptions: anything in the request the supplier cannot meet, listed
+11. Reply format and deadline; contact for questions</code></pre>
+<p>Attach a reply sheet with fixed columns so every answer lands in the same place. The exceptions line matters most: a supplier who lists no exceptions and later says &quot;price excludes packaging&quot; has broken their own quote.</p>
+<p>The agent prepares the RFQ and the reply sheet. Sending it to suppliers is the user's decision; confirm recipients and wording first.</p>
+<h2 id="normalising-the-replies">Normalising the replies</h2>
+<p>Put every quote through the same steps, and keep the working visible.</p>
+<ol><li><strong>Same unit.</strong> Convert per carton, per kilo or per thousand into per unit. Write the conversion.</li><li><strong>Same currency.</strong> Convert at one rate, on one date, from one source the user picks. State it. If the supplier will invoice in their currency, note the exchange risk separately.</li><li><strong>Same delivery point.</strong> Add the cost to bring an ex works or FOB price up to the user's chosen point: inland transport, export clearance, freight, insurance. Use real freight quotes where possible; label estimates as estimates.</li><li><strong>One-time costs.</strong> Spread tooling and setup over the volume the user expects to buy in the period they choose, often a year. Show both the unit price without it and the unit price with it, and note who owns the tooling.</li><li><strong>Payment terms.</strong> A large deposit ties up cash. Note it as a separate line rather than folding a guessed interest rate into price, unless the user gives one.</li><li><strong>Lead time.</strong> Put it in days from the same starting event.</li><li><strong>Exceptions and gaps.</strong> List what each quote leaves out. Anything missing gets a question back to the supplier, not an assumption.</li></ol>
+<h2 id="comparison-table">Comparison table</h2>
+<div class="table"><table><thead><tr><th>Line</th><th>Supplier A</th><th>Supplier B</th><th>Supplier C</th></tr></thead><tbody><tr><td>Quoted price and basis</td><td></td><td></td><td></td></tr><tr><td>Unit price, common currency</td><td></td><td></td><td></td></tr><tr><td>Cost to user's delivery point, per unit</td><td></td><td></td><td></td></tr><tr><td>One-time costs, per unit at expected volume</td><td></td><td></td><td></td></tr><tr><td>Comparable cost per unit</td><td></td><td></td><td></td></tr><tr><td>MOQ and order multiple</td><td></td><td></td><td></td></tr><tr><td>Lead time, first and repeat (days)</td><td></td><td></td><td></td></tr><tr><td>Payment terms</td><td></td><td></td><td></td></tr><tr><td>Exceptions and open questions</td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>Hypothetical example: A quotes 2.10 per unit FOB, tooling 3,000. B quotes 2.45 per unit DAP to the user's warehouse, no tooling. Say freight and local costs from FOB to the warehouse are about 0.25 per unit. At 10,000 units a year, A is 2.10 + 0.25 + 0.30 tooling = 2.65 in year one and 2.35 after; B is 2.45. Neither is cheaper in every year. Say that, rather than naming a winner on one number.</p>
+<h2 id="traps">Traps</h2>
+<ul><li>A price far below the others often means a misread specification. Ask the supplier to confirm the revision and the material before celebrating.</li><li>Validity dates differ. A quote valid for seven days is not the same offer as one valid for ninety.</li><li>Tiered prices can hide a jump: check that the user's real order size falls in the break they think it does.</li><li>Do not share one supplier's price with another without the user's agreement. Many buyers have a policy on this, and it can damage trust.</li></ul>
+<h2 id="output">Output</h2>
+<p>Return the RFQ text and reply sheet, or, for comparison work, the filled table, the steps used for each conversion, the open questions per supplier and a short note on trade-offs. The pick belongs to the user, usually after the supplier-selection-scorecard step.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/supply-chain-skills --skill rfq-quote-comparison</code></pre><p>Or copy the <code>skills/rfq-quote-comparison</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#before-writing-the-rfq">Before writing the RFQ</a></li><li><a href="#rfq-structure">RFQ structure</a></li><li><a href="#normalising-the-replies">Normalising the replies</a></li><li><a href="#comparison-table">Comparison table</a></li><li><a href="#traps">Traps</a></li><li><a href="#output">Output</a></li></ul></div>
+<div class="box"><h2>More Supply Chain Skills</h2><ul><li><a href="../freight-quote-comparison/">Freight Quote Comparison: Air, Courier, LCL or FCL</a></li><li><a href="../goods-receipt-matching/">Goods Receipt Checks and Three-Way Invoice Match</a></li><li><a href="../incoterms-selection/">Incoterms Selection: FOB, CIF, FCA, DAP, DDP and EXW Explained</a></li><li><a href="../landed-cost-calculator/">Landed Cost Calculator for Imported Goods</a></li><li><a href="../lead-time-tracker/">Supplier Lead Time Tracker</a></li><li><a href="../open-po-expediting/">Open PO Expediting and Late Order Follow-Up</a></li><li><a href="../order-quantity-planner/">Order Quantity Planner: EOQ, MOQ and Price Breaks</a></li><li><a href="../purchase-demand-forecast/">Demand Forecasting for Purchasing</a></li><li><a href="../purchase-order-writer/">Purchase Order Writer and PO Template</a></li><li><a href="../reorder-point-calculator/">Reorder Point and Safety Stock Calculator</a></li><li><a href="../supplier-negotiation-prep/">Supplier Negotiation Prep: Price Increases and Renewals</a></li><li><a href="../supplier-onboarding-checklist/">Supplier Onboarding Checklist and Vendor Setup</a></li><li><a href="../supplier-performance-review/">Supplier Performance Review: OTIF, PPM and KPIs</a></li><li><a href="../supplier-risk-review/">Supplier Risk Assessment and Risk Register</a></li><li><a href="../supplier-selection-scorecard/">Supplier Selection Scorecard: Weighted Evaluation Matrix</a></li><li><a href="../supplier-sourcing-shortlist/">How to Find Suppliers: Sourcing Shortlist</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

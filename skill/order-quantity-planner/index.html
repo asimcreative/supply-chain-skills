@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Quantity Planner: EOQ, MOQ and Price Breaks: free agent skill | Supply Chain Skills</title>
+<meta name="description" content="Decides how much to order each time by weighing ordering cost against holding cost with the economic order quantity (EOQ), then adjusting for minimum order...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/supply-chain-skills/skill/order-quantity-planner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Supply Chain Skills">
+<meta property="og:title" content="Order Quantity Planner: EOQ, MOQ and Price Breaks: free agent skill | Supply Chain Skills">
+<meta property="og:description" content="Decides how much to order each time by weighing ordering cost against holding cost with the economic order quantity (EOQ), then adjusting for minimum order quantities, carton and pallet multiples,...">
+<meta property="og:url" content="https://asimcreative.github.io/supply-chain-skills/skill/order-quantity-planner/">
+<meta property="og:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Supply Chain Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4a5c'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/supply-chain-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Order Quantity Planner: EOQ, MOQ and Price Breaks","name":"Order Quantity Planner: EOQ, MOQ and Price Breaks","description":"Decides how much to order each time by weighing ordering cost against holding cost with the economic order quantity (EOQ), then adjusting for minimum order quantities, carton and pallet multiples, quantity discounts and price breaks, shelf life, storage space and cash. Use when someone asks \"how much should I order\", \"EOQ formula\", \"economic order quantity example\", \"is the bulk discount worth it\", \"supplier MOQ is too high\", \"order quantity vs reorder point\", or wants to cut ordering costs without filling the warehouse.","url":"https://asimcreative.github.io/supply-chain-skills/skill/order-quantity-planner/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"order quantity planner, supply-chain, supply-chain-management, procurement, purchasing, supplier-management","isPartOf":{"@type":"CreativeWork","name":"Supply Chain Skills","url":"https://asimcreative.github.io/supply-chain-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/supply-chain-skills/skill/order-quantity-planner/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Supply Chain Skills","item":"https://asimcreative.github.io/supply-chain-skills/"},{"@type":"ListItem","position":2,"name":"Order Quantity Planner: EOQ, MOQ and Price Breaks","item":"https://asimcreative.github.io/supply-chain-skills/skill/order-quantity-planner/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Supply Chain Skills</a> / Order Quantity Planner: EOQ, MOQ and Price Breaks</nav>
+<h1>Order Quantity Planner: EOQ, MOQ and Price Breaks</h1>
+<p>Decides how much to order each time by weighing ordering cost against holding cost with the economic order quantity (EOQ), then adjusting for minimum order quantities, carton and pallet multiples, quantity discounts and price breaks, shelf life, storage space and cash. Use when someone asks &quot;how much should I order&quot;, &quot;EOQ formula&quot;, &quot;economic order quantity example&quot;, &quot;is the bulk discount worth it&quot;, &quot;supplier MOQ is too high&quot;, &quot;order quantity vs reorder point&quot;, or wants to cut ordering costs without filling the warehouse.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/supply-chain-skills/blob/main/skills/order-quantity-planner/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> Duty rates, import taxes, customs rules, sanctions lists and trade terms differ by country and change over time. These skills explain methods; they do not give legal, tax or customs advice. Check the official sources and confirm with a licensed customs broker, accountant or lawyer before acting.</p>
+<div class="layout">
+<article class="skill">
+<p>The reorder point says when to order. This skill decides how much. Ordering often means more admin, more freight bookings and more receiving. Ordering in bulk means more cash tied up, more space used and more risk of stock going obsolete. The economic order quantity (EOQ) finds the balance in theory, then the real limits of suppliers, packaging and the user's cash pull it to a practical number.</p>
+<h2 id="what-to-find-out">What to find out</h2>
+<ul><li>Yearly demand per item, from history or the forecast. Note seasonality.</li><li>Cost of placing and receiving one order: buyer time, approval, freight booking, receiving and inspection, invoice processing. Ask the user to estimate it; if they cannot, give a range and show how the answer changes.</li><li>Holding cost per unit per year. It usually combines the cost of the cash tied up, storage, insurance, handling, shrinkage and obsolescence, and is often expressed as a percentage of unit cost. The percentage differs a lot between businesses, so ask for the user's figure or build it with them from its parts.</li><li>Unit cost, ideally landed cost (see the landed-cost-calculator skill), and the supplier's price breaks.</li><li>Supplier minimum order quantity (MOQ) and order multiple: carton, layer or pallet quantity.</li><li>Shelf life or expiry, risk of design change, and the space available.</li><li>Cash limits: a monthly purchasing budget or a cap on stock value.</li></ul>
+<h2 id="the-base-formula">The base formula</h2>
+<pre><code class="language-text">D   = yearly demand in units
+S   = cost per order
+H   = holding cost per unit per year (unit cost x holding percent)
+
+EOQ          = sqrt( 2 x D x S / H )
+orders/year  = D / Q
+yearly cost  = (D / Q) x S  +  (Q / 2) x H  +  D x unit cost</code></pre>
+<p>The cost curve is flat near the EOQ. Ordering 20% more than the EOQ raises the ordering plus holding cost by under 2%, and ordering 20% less raises it by about 2.5%. The ratio is half of (Q / EOQ + EOQ / Q). So rounding to a carton multiple or a supplier MOQ is usually cheap; being off by a factor of three is not.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>Hypothetical item: demand 7,300 units a year, order cost 50, unit cost 6.00, holding cost 25% a year so H = 1.50, cartons of 24.</p>
+<pre><code class="language-text">EOQ               sqrt(2 x 7,300 x 50 / 1.50) = sqrt(486,667) = about 698
+round to cartons  696 (29 cartons)
+orders per year   7,300 / 696 = about 10.5
+ordering cost     10.5 x 50   = about 524
+holding cost      696 / 2 x 1.50 = 522
+purchase cost     7,300 x 6.00 = 43,800
+yearly total      about 44,846</code></pre>
+<h2 id="price-breaks">Price breaks</h2>
+<p>Say the supplier offers 5.85 per unit for orders of 1,500 or more. First check whether the EOQ at the lower price already reaches the break: sqrt(2 x 7,300 x 50 / 1.4625) is about 707, well below 1,500, so the only quantity worth testing at that price is the break itself. Recompute at 1,500 with the new holding cost (25% of 5.85 = 1.4625):</p>
+<pre><code class="language-text">ordering cost     7,300 / 1,500 x 50 = about 243
+holding cost      750 x 1.4625       = about 1,097
+purchase cost     7,300 x 5.85       = 42,705
+yearly total      about 44,045</code></pre>
+<p>The break saves about 800 a year on paper. Before recommending it, check:</p>
+<ul><li>Average stock value rises from about 2,088 (348 x 6.00) to about 4,388 (750 x 5.85). Can the user fund that?</li><li>At 7,300 a year, 1,500 units is about 75 days of stock. Is shelf life or design risk longer than that?</li><li>Is there room to store it?</li><li>Does a larger order change freight cost per unit, for better or worse? A load that now fills a full container can be a real saving; one that spills into a second container can wipe the gain out.</li></ul>
+<p>Present the comparison and the checks; the user chooses.</p>
+<h2 id="when-the-moq-is-above-what-you-need">When the MOQ is above what you need</h2>
+<ol><li>Compute how many days of demand the MOQ covers and what it means for cash and shelf life.</li><li>Ask the supplier about options: a higher unit price for a smaller run, splitting the MOQ over two colours or sizes, a blanket order with scheduled releases, or holding stock for the user.</li><li>Look for another supplier or a distributor who breaks bulk, at a higher unit price.</li><li>If the user accepts the MOQ, mark the item so planners know why stock is high.</li></ol>
+<p>Drafting a request to a supplier is fine; sending it, or agreeing to new terms, needs the user's approval.</p>
+<h2 id="other-quantity-rules">Other quantity rules</h2>
+<ul><li><strong>Fixed period ordering:</strong> order what covers demand until the next planned order date. Simple for items bought from the same supplier on one schedule, and lets several items share one shipment.</li><li><strong>Lot for lot:</strong> order exactly what a plan needs. Good for expensive or custom items.</li><li><strong>Joint orders:</strong> when one supplier provides many items, a shared order cycle can cut freight and admin even if each item drifts from its own EOQ.</li></ul>
+<h2 id="output">Output</h2>
+<p>Per item: inputs and their sources, EOQ, practical order quantity with the rounding reason, orders per year, yearly cost, the price break comparison where one exists, days of cover per order and any cash, space or shelf-life flag. Make clear which inputs were estimates and how much the answer moves if they change.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/supply-chain-skills --skill order-quantity-planner</code></pre><p>Or copy the <code>skills/order-quantity-planner</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#what-to-find-out">What to find out</a></li><li><a href="#the-base-formula">The base formula</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#price-breaks">Price breaks</a></li><li><a href="#when-the-moq-is-above-what-you-need">When the MOQ is above what you need</a></li><li><a href="#other-quantity-rules">Other quantity rules</a></li><li><a href="#output">Output</a></li></ul></div>
+<div class="box"><h2>More Supply Chain Skills</h2><ul><li><a href="../freight-quote-comparison/">Freight Quote Comparison: Air, Courier, LCL or FCL</a></li><li><a href="../goods-receipt-matching/">Goods Receipt Checks and Three-Way Invoice Match</a></li><li><a href="../incoterms-selection/">Incoterms Selection: FOB, CIF, FCA, DAP, DDP and EXW Explained</a></li><li><a href="../landed-cost-calculator/">Landed Cost Calculator for Imported Goods</a></li><li><a href="../lead-time-tracker/">Supplier Lead Time Tracker</a></li><li><a href="../open-po-expediting/">Open PO Expediting and Late Order Follow-Up</a></li><li><a href="../purchase-demand-forecast/">Demand Forecasting for Purchasing</a></li><li><a href="../purchase-order-writer/">Purchase Order Writer and PO Template</a></li><li><a href="../reorder-point-calculator/">Reorder Point and Safety Stock Calculator</a></li><li><a href="../rfq-quote-comparison/">RFQ Template and Supplier Quote Comparison</a></li><li><a href="../supplier-negotiation-prep/">Supplier Negotiation Prep: Price Increases and Renewals</a></li><li><a href="../supplier-onboarding-checklist/">Supplier Onboarding Checklist and Vendor Setup</a></li><li><a href="../supplier-performance-review/">Supplier Performance Review: OTIF, PPM and KPIs</a></li><li><a href="../supplier-risk-review/">Supplier Risk Assessment and Risk Register</a></li><li><a href="../supplier-selection-scorecard/">Supplier Selection Scorecard: Weighted Evaluation Matrix</a></li><li><a href="../supplier-sourcing-shortlist/">How to Find Suppliers: Sourcing Shortlist</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

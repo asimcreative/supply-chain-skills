@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Lead Time Tracker: free agent skill | Supply Chain Skills</title>
+<meta name="description" content="Measures real supplier lead times from purchase order history, splits them into stages from order to stock on the shelf, works out the average lead time and...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/supply-chain-skills/skill/lead-time-tracker/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Supply Chain Skills">
+<meta property="og:title" content="Supplier Lead Time Tracker: free agent skill | Supply Chain Skills">
+<meta property="og:description" content="Measures real supplier lead times from purchase order history, splits them into stages from order to stock on the shelf, works out the average lead time and its standard deviation, compares them with...">
+<meta property="og:url" content="https://asimcreative.github.io/supply-chain-skills/skill/lead-time-tracker/">
+<meta property="og:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Supply Chain Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4a5c'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/supply-chain-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Supplier Lead Time Tracker","name":"Supplier Lead Time Tracker","description":"Measures real supplier lead times from purchase order history, splits them into stages from order to stock on the shelf, works out the average lead time and its standard deviation, compares them with quoted lead times and finds the stage that causes delays. Use when someone asks \"what is our real lead time\", \"average lead time\", \"how long does this supplier actually take\", \"lead time variability\", \"supplier says 30 days but it takes longer\", or needs lead time figures for a reorder point or safety stock.","url":"https://asimcreative.github.io/supply-chain-skills/skill/lead-time-tracker/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"lead time tracker, supply-chain, supply-chain-management, procurement, purchasing, supplier-management","isPartOf":{"@type":"CreativeWork","name":"Supply Chain Skills","url":"https://asimcreative.github.io/supply-chain-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/supply-chain-skills/skill/lead-time-tracker/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Supply Chain Skills","item":"https://asimcreative.github.io/supply-chain-skills/"},{"@type":"ListItem","position":2,"name":"Supplier Lead Time Tracker","item":"https://asimcreative.github.io/supply-chain-skills/skill/lead-time-tracker/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Supply Chain Skills</a> / Supplier Lead Time Tracker</nav>
+<h1>Supplier Lead Time Tracker</h1>
+<p>Measures real supplier lead times from purchase order history, splits them into stages from order to stock on the shelf, works out the average lead time and its standard deviation, compares them with quoted lead times and finds the stage that causes delays. Use when someone asks &quot;what is our real lead time&quot;, &quot;average lead time&quot;, &quot;how long does this supplier actually take&quot;, &quot;lead time variability&quot;, &quot;supplier says 30 days but it takes longer&quot;, or needs lead time figures for a reorder point or safety stock.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/supply-chain-skills/blob/main/skills/lead-time-tracker/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> Duty rates, import taxes, customs rules, sanctions lists and trade terms differ by country and change over time. These skills explain methods; they do not give legal, tax or customs advice. Check the official sources and confirm with a licensed customs broker, accountant or lawyer before acting.</p>
+<div class="layout">
+<article class="skill">
+<p>The lead time on a quote is a promise made before the order exists. The lead time that matters for stock planning is the one the user actually experienced, from deciding to order to having goods that can be sold or used. This skill builds that number from records, shows how much it varies, and points to the stage where time is lost.</p>
+<h2 id="define-the-clock">Define the clock</h2>
+<p>Agree with the user where lead time starts and stops. For reorder planning, the clock that counts runs from the moment the need is spotted to the moment stock is available to pick. Break it into stages, because each has a different owner:</p>
+<div class="table"><table><thead><tr><th>Stage</th><th>Starts</th><th>Ends</th><th>Owner</th></tr></thead><tbody><tr><td>Internal review</td><td>Stock hits reorder level</td><td>PO sent</td><td>Buyer</td></tr><tr><td>Order confirmation</td><td>PO sent</td><td>Supplier acknowledges</td><td>Supplier</td></tr><tr><td>Production or picking</td><td>Acknowledged (or deposit paid)</td><td>Ready to ship</td><td>Supplier</td></tr><tr><td>Origin handover</td><td>Ready</td><td>Departed origin</td><td>Supplier or forwarder</td></tr><tr><td>Main transit</td><td>Departed</td><td>Arrived at destination</td><td>Carrier</td></tr><tr><td>Clearance</td><td>Arrived</td><td>Released by customs</td><td>Broker</td></tr><tr><td>Final delivery</td><td>Released</td><td>Delivered to warehouse</td><td>Haulier</td></tr><tr><td>Receiving</td><td>Delivered</td><td>Checked and available</td><td>Warehouse</td></tr></tbody></table></div>
+<p>Many teams record only PO date and receipt date. Start with what exists and add stage dates going forward.</p>
+<h2 id="gather-the-records">Gather the records</h2>
+<p>Ask for an export of past POs for the supplier or item: PO number, PO date, acknowledgement date, promised date, ship date, arrival date, receipt date, quantity ordered and received. Also ask for the quoted lead time and whether a deposit had to be paid before production started, since that moves the start of the supplier's clock.</p>
+<p>Clean the data before measuring:</p>
+<ul><li>Remove or label orders that were held on purpose, such as orders placed early for a planned shutdown.</li><li>Split orders shipped in parts: measure each part, and note how often splits happen.</li><li>Watch for days: use calendar days throughout, or working days throughout, never a mix. Planning usually needs calendar days.</li><li>Keep outliers, but tag the cause. A port strike is real; it may happen again.</li></ul>
+<h2 id="measure">Measure</h2>
+<p>For each order: lead time = receipt date minus PO date, and lead time per stage where dates exist. Then for the set:</p>
+<ul><li>Count of orders. Fewer than about 10 gives only a rough idea; say so.</li><li>Average (mean).</li><li>Spread as standard deviation, and the longest seen.</li><li>A high percentile, such as the 90th, if there are enough orders to read one.</li><li>Share of orders that arrived after the promised date, and average days late.</li><li>Trend: compare the latest orders with older ones.</li></ul>
+<p>Hypothetical example, eight orders from one supplier quoting 30 days. Lead times in days: 32, 35, 30, 41, 38, 33, 45, 36.</p>
+<pre><code class="language-text">mean               290 / 8 = 36.25 days
+sample std dev     square root of (171.5 / 7) = about 4.95 days
+longest            45 days
+orders over quote  7 of 8</code></pre>
+<p>The planning lead time is about 36 days, not 30, and it moves by about 5 days either way on a typical order. With only eight orders the high end is uncertain; the 45-day order deserves a look at what happened.</p>
+<h2 id="find-the-cause">Find the cause</h2>
+<p>Compute averages per stage and see which one carries the gap between quote and reality. Common findings:</p>
+<ul><li><strong>Internal review is slow.</strong> Days pass between reaching the reorder level and sending the PO. Fix the process; that time counts in lead time too.</li><li><strong>Production starts late</strong> because the deposit is paid days after the PO. Change payment timing, or count lead time from payment.</li><li><strong>Transit is fine but clearance varies.</strong> Missing documents or a wrong tariff code hold goods. Work with the broker on a document checklist.</li><li><strong>Receiving backlog.</strong> Goods sit on the dock. A warehouse capacity issue, not a supplier issue.</li></ul>
+<h2 id="use-and-share">Use and share</h2>
+<p>Give the user: the per-order table, the summary figures, the stage averages, the main cause of delay and the figures to feed into the reorder-point-calculator skill (average lead time and its standard deviation). If the user wants to raise the gap with the supplier, draft a factual note with the order list and the request to discuss, and let the user decide whether and when to send it. Recompute every quarter or after any change of route, forwarder or supplier site.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/supply-chain-skills --skill lead-time-tracker</code></pre><p>Or copy the <code>skills/lead-time-tracker</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#define-the-clock">Define the clock</a></li><li><a href="#gather-the-records">Gather the records</a></li><li><a href="#measure">Measure</a></li><li><a href="#find-the-cause">Find the cause</a></li><li><a href="#use-and-share">Use and share</a></li></ul></div>
+<div class="box"><h2>More Supply Chain Skills</h2><ul><li><a href="../freight-quote-comparison/">Freight Quote Comparison: Air, Courier, LCL or FCL</a></li><li><a href="../goods-receipt-matching/">Goods Receipt Checks and Three-Way Invoice Match</a></li><li><a href="../incoterms-selection/">Incoterms Selection: FOB, CIF, FCA, DAP, DDP and EXW Explained</a></li><li><a href="../landed-cost-calculator/">Landed Cost Calculator for Imported Goods</a></li><li><a href="../open-po-expediting/">Open PO Expediting and Late Order Follow-Up</a></li><li><a href="../order-quantity-planner/">Order Quantity Planner: EOQ, MOQ and Price Breaks</a></li><li><a href="../purchase-demand-forecast/">Demand Forecasting for Purchasing</a></li><li><a href="../purchase-order-writer/">Purchase Order Writer and PO Template</a></li><li><a href="../reorder-point-calculator/">Reorder Point and Safety Stock Calculator</a></li><li><a href="../rfq-quote-comparison/">RFQ Template and Supplier Quote Comparison</a></li><li><a href="../supplier-negotiation-prep/">Supplier Negotiation Prep: Price Increases and Renewals</a></li><li><a href="../supplier-onboarding-checklist/">Supplier Onboarding Checklist and Vendor Setup</a></li><li><a href="../supplier-performance-review/">Supplier Performance Review: OTIF, PPM and KPIs</a></li><li><a href="../supplier-risk-review/">Supplier Risk Assessment and Risk Register</a></li><li><a href="../supplier-selection-scorecard/">Supplier Selection Scorecard: Weighted Evaluation Matrix</a></li><li><a href="../supplier-sourcing-shortlist/">How to Find Suppliers: Sourcing Shortlist</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

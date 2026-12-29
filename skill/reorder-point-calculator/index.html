@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reorder Point and Safety Stock Calculator: free agent skill | Supply Chain Skills</title>
+<meta name="description" content="Calculates the reorder point (ROP) and safety stock for each item from average demand, lead time, the variability of both and a chosen service level, and...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/supply-chain-skills/skill/reorder-point-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Supply Chain Skills">
+<meta property="og:title" content="Reorder Point and Safety Stock Calculator: free agent skill | Supply Chain Skills">
+<meta property="og:description" content="Calculates the reorder point (ROP) and safety stock for each item from average demand, lead time, the variability of both and a chosen service level, and checks it against inventory position rather...">
+<meta property="og:url" content="https://asimcreative.github.io/supply-chain-skills/skill/reorder-point-calculator/">
+<meta property="og:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Supply Chain Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4a5c'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/supply-chain-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Reorder Point and Safety Stock Calculator","name":"Reorder Point and Safety Stock Calculator","description":"Calculates the reorder point (ROP) and safety stock for each item from average demand, lead time, the variability of both and a chosen service level, and checks it against inventory position rather than stock on hand. Use when someone asks \"when should I reorder\", \"reorder point formula\", \"safety stock formula\", \"how much safety stock do I need\", \"we keep running out of stock\", \"min max levels\", or wants reorder levels set for a list of items in a spreadsheet or stock system.","url":"https://asimcreative.github.io/supply-chain-skills/skill/reorder-point-calculator/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"reorder point calculator, supply-chain, supply-chain-management, procurement, purchasing, supplier-management","isPartOf":{"@type":"CreativeWork","name":"Supply Chain Skills","url":"https://asimcreative.github.io/supply-chain-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/supply-chain-skills/skill/reorder-point-calculator/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Supply Chain Skills","item":"https://asimcreative.github.io/supply-chain-skills/"},{"@type":"ListItem","position":2,"name":"Reorder Point and Safety Stock Calculator","item":"https://asimcreative.github.io/supply-chain-skills/skill/reorder-point-calculator/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Supply Chain Skills</a> / Reorder Point and Safety Stock Calculator</nav>
+<h1>Reorder Point and Safety Stock Calculator</h1>
+<p>Calculates the reorder point (ROP) and safety stock for each item from average demand, lead time, the variability of both and a chosen service level, and checks it against inventory position rather than stock on hand. Use when someone asks &quot;when should I reorder&quot;, &quot;reorder point formula&quot;, &quot;safety stock formula&quot;, &quot;how much safety stock do I need&quot;, &quot;we keep running out of stock&quot;, &quot;min max levels&quot;, or wants reorder levels set for a list of items in a spreadsheet or stock system.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/supply-chain-skills/blob/main/skills/reorder-point-calculator/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> Duty rates, import taxes, customs rules, sanctions lists and trade terms differ by country and change over time. These skills explain methods; they do not give legal, tax or customs advice. Check the official sources and confirm with a licensed customs broker, accountant or lawyer before acting.</p>
+<div class="layout">
+<article class="skill">
+<p>A reorder point answers one question: at what stock level must the next order go out so that stock does not run out before it arrives? It has two parts. Expected demand during the lead time covers the normal case. Safety stock covers demand that runs higher than usual and deliveries that arrive late. This skill computes both, shows the working, and explains what the service level really buys.</p>
+<h2 id="inputs-to-collect">Inputs to collect</h2>
+<ul><li>Demand history per item, ideally daily or weekly, covering at least several months. Use sales or usage, not shipments to a single big customer that will not repeat.</li><li>Lead time from the lead-time-tracker skill: average and standard deviation, in the same time unit as demand.</li><li>The review method. Continuous: stock is checked after every movement and an order goes out the moment it hits the point. Periodic: stock is checked every week or month.</li><li>Target cycle service level: the share of order cycles with no stockout. Ask the user to choose by item, and explain that higher levels cost more stock. Do not choose for them.</li><li>Current on hand, on order, back orders and stock committed to customer orders.</li></ul>
+<h2 id="the-method">The method</h2>
+<pre><code class="language-text">d       = average demand per day
+sd_d    = standard deviation of daily demand
+L       = average lead time in days
+sd_L    = standard deviation of lead time in days
+z       = service factor for the chosen cycle service level
+
+demand during lead time  = d x L
+safety stock             = z x sqrt( L x sd_d^2 + d^2 x sd_L^2 )
+reorder point            = d x L + safety stock</code></pre>
+<p>If lead time hardly varies, the formula reduces to z x sd_d x sqrt(L). If demand is steady but lead time swings, the second term dominates.</p>
+<p>Service factors for a normal distribution:</p>
+<div class="table"><table><thead><tr><th>Cycle service level</th><th>z</th></tr></thead><tbody><tr><td>90%</td><td>1.28</td></tr><tr><td>95%</td><td>1.65 (1.645)</td></tr><tr><td>97.5%</td><td>1.96</td></tr><tr><td>98%</td><td>2.05</td></tr><tr><td>99%</td><td>2.33</td></tr></tbody></table></div>
+<p>Each step up costs more safety stock for a smaller gain. Going from 95% to 99% raises z by about 40%.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>Hypothetical item: average demand 20 per day, daily standard deviation 6, lead time 36 days with a standard deviation of 5 days, target 95%.</p>
+<pre><code class="language-text">demand during lead time   20 x 36 = 720
+variance from demand      36 x 6^2  = 1,296
+variance from lead time   20^2 x 5^2 = 10,000
+combined                  sqrt(11,296) = about 106.3
+safety stock              1.65 x 106.3 = about 175, round up to 176
+reorder point             720 + 176 = 896</code></pre>
+<p>If lead time had been fixed at 36 days, safety stock would be 1.65 x 6 x 6 = about 60. Late and uneven deliveries cost about 116 units of extra stock here. That is often the strongest case for working on supplier reliability.</p>
+<h2 id="periodic-review">Periodic review</h2>
+<p>When stock is reviewed every R days instead of continuously, the order must cover the lead time plus the gap until the next review:</p>
+<pre><code class="language-text">order-up-to level = d x (L + R) + z x sqrt( (L + R) x sd_d^2 + d^2 x sd_L^2 )
+order quantity    = order-up-to level - inventory position</code></pre>
+<h2 id="compare-with-inventory-position">Compare with inventory position</h2>
+<p>Trigger the order on inventory position, never on stock on hand alone:</p>
+<pre><code class="language-text">inventory position = on hand + on order - back orders - committed</code></pre>
+<p>Using on-hand only leads to double ordering when a PO is already on its way, or to missed orders when stock is promised to customers. Count each demand once: if the system already lists back orders inside committed stock, subtract that figure only once. Count only open PO quantities that are confirmed and not yet received.</p>
+<h2 id="when-the-formula-misleads">When the formula misleads</h2>
+<ul><li><strong>Intermittent demand.</strong> Items that sell a few units on a few days a month do not fit the normal curve. Use the actual distribution of demand over lead time from history, or a simple rule the user can defend, and say why.</li><li><strong>Seasonality and trends.</strong> A yearly average understates peak demand. Compute separate points for peak and off-peak, or use a forecast instead of the history average.</li><li><strong>Mixed units.</strong> Demand per week with lead time in days gives nonsense. Convert first. Averages scale simply (weekly average / 7), but a standard deviation does not: if days are roughly independent, daily standard deviation is about the weekly one divided by the square root of 7. Better still, measure it from daily data, or keep everything in weeks.</li><li><strong>Service level confusion.</strong> A 95% cycle service level does not mean 95% of units are filled; the fill rate is usually higher. State which one is meant.</li><li><strong>Order quantity.</strong> A large minimum order lowers the number of cycles exposed to stockout. The reorder point does not change, but the yearly stockout risk does.</li><li><strong>Supply disruptions</strong> such as a factory shutdown are planned events, not variability. Build stock ahead for them separately.</li></ul>
+<h2 id="what-to-deliver">What to deliver</h2>
+<p>For each item: inputs used and their source, demand during lead time, safety stock, reorder point, the service level chosen and the current inventory position with an &quot;order now&quot; or &quot;not yet&quot; flag. Flag items with too little history. Setting the levels in a stock system or placing orders changes the user's data and spends money, so the agent hands over the figures and waits for the user to apply them.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/supply-chain-skills --skill reorder-point-calculator</code></pre><p>Or copy the <code>skills/reorder-point-calculator</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#inputs-to-collect">Inputs to collect</a></li><li><a href="#the-method">The method</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#periodic-review">Periodic review</a></li><li><a href="#compare-with-inventory-position">Compare with inventory position</a></li><li><a href="#when-the-formula-misleads">When the formula misleads</a></li><li><a href="#what-to-deliver">What to deliver</a></li></ul></div>
+<div class="box"><h2>More Supply Chain Skills</h2><ul><li><a href="../freight-quote-comparison/">Freight Quote Comparison: Air, Courier, LCL or FCL</a></li><li><a href="../goods-receipt-matching/">Goods Receipt Checks and Three-Way Invoice Match</a></li><li><a href="../incoterms-selection/">Incoterms Selection: FOB, CIF, FCA, DAP, DDP and EXW Explained</a></li><li><a href="../landed-cost-calculator/">Landed Cost Calculator for Imported Goods</a></li><li><a href="../lead-time-tracker/">Supplier Lead Time Tracker</a></li><li><a href="../open-po-expediting/">Open PO Expediting and Late Order Follow-Up</a></li><li><a href="../order-quantity-planner/">Order Quantity Planner: EOQ, MOQ and Price Breaks</a></li><li><a href="../purchase-demand-forecast/">Demand Forecasting for Purchasing</a></li><li><a href="../purchase-order-writer/">Purchase Order Writer and PO Template</a></li><li><a href="../rfq-quote-comparison/">RFQ Template and Supplier Quote Comparison</a></li><li><a href="../supplier-negotiation-prep/">Supplier Negotiation Prep: Price Increases and Renewals</a></li><li><a href="../supplier-onboarding-checklist/">Supplier Onboarding Checklist and Vendor Setup</a></li><li><a href="../supplier-performance-review/">Supplier Performance Review: OTIF, PPM and KPIs</a></li><li><a href="../supplier-risk-review/">Supplier Risk Assessment and Risk Register</a></li><li><a href="../supplier-selection-scorecard/">Supplier Selection Scorecard: Weighted Evaluation Matrix</a></li><li><a href="../supplier-sourcing-shortlist/">How to Find Suppliers: Sourcing Shortlist</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

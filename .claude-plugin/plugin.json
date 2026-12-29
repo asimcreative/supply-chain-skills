@@ -1,0 +1,21 @@
+{
+  "name": "supply-chain-skills",
+  "description": "Procurement and supply chain work: finding suppliers, writing purchase orders, setting reorder points and safety stock, and working out landed cost. 17 skills.",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "homepage": "https://asimcreative.github.io/supply-chain-skills/",
+  "repository": "https://github.com/asimcreative/supply-chain-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "skills",
+    "supply-chain",
+    "supply-chain-management",
+    "procurement"
+  ]
+}

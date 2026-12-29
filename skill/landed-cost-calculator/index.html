@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landed Cost Calculator for Imported Goods: free agent skill | Supply Chain Skills</title>
+<meta name="description" content="Works out the landed cost per unit of imported goods: supplier price plus freight, insurance, duty, customs brokerage, port and handling charges, inland...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/supply-chain-skills/skill/landed-cost-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Supply Chain Skills">
+<meta property="og:title" content="Landed Cost Calculator for Imported Goods: free agent skill | Supply Chain Skills">
+<meta property="og:description" content="Works out the landed cost per unit of imported goods: supplier price plus freight, insurance, duty, customs brokerage, port and handling charges, inland delivery, bank and currency costs, with shared...">
+<meta property="og:url" content="https://asimcreative.github.io/supply-chain-skills/skill/landed-cost-calculator/">
+<meta property="og:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Supply Chain Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4a5c'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/supply-chain-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Landed Cost Calculator for Imported Goods","name":"Landed Cost Calculator for Imported Goods","description":"Works out the landed cost per unit of imported goods: supplier price plus freight, insurance, duty, customs brokerage, port and handling charges, inland delivery, bank and currency costs, with shared costs split across products by weight, volume or value. Use when someone asks \"what is my landed cost\", \"landed cost formula\", \"true cost per unit of imported goods\", \"how much will this shipment really cost\", \"import cost calculator\", or is setting a selling price or margin for imported stock.","url":"https://asimcreative.github.io/supply-chain-skills/skill/landed-cost-calculator/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"landed cost calculator, supply-chain, supply-chain-management, procurement, purchasing, supplier-management","isPartOf":{"@type":"CreativeWork","name":"Supply Chain Skills","url":"https://asimcreative.github.io/supply-chain-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/supply-chain-skills/skill/landed-cost-calculator/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Supply Chain Skills","item":"https://asimcreative.github.io/supply-chain-skills/"},{"@type":"ListItem","position":2,"name":"Landed Cost Calculator for Imported Goods","item":"https://asimcreative.github.io/supply-chain-skills/skill/landed-cost-calculator/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Supply Chain Skills</a> / Landed Cost Calculator for Imported Goods</nav>
+<h1>Landed Cost Calculator for Imported Goods</h1>
+<p>Works out the landed cost per unit of imported goods: supplier price plus freight, insurance, duty, customs brokerage, port and handling charges, inland delivery, bank and currency costs, with shared costs split across products by weight, volume or value. Use when someone asks &quot;what is my landed cost&quot;, &quot;landed cost formula&quot;, &quot;true cost per unit of imported goods&quot;, &quot;how much will this shipment really cost&quot;, &quot;import cost calculator&quot;, or is setting a selling price or margin for imported stock.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/supply-chain-skills/blob/main/skills/landed-cost-calculator/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> Duty rates, import taxes, customs rules, sanctions lists and trade terms differ by country and change over time. These skills explain methods; they do not give legal, tax or customs advice. Check the official sources and confirm with a licensed customs broker, accountant or lawyer before acting.</p>
+<div class="layout">
+<article class="skill">
+<p>The supplier's unit price is often well under the true cost of having that unit on the shelf. Freight, duty, clearance and local charges can add a large share, and the share varies by product, route and country. Pricing from the invoice alone is how importers sell at a loss without noticing. This skill builds a landed cost per unit that the user can check line by line.</p>
+<h2 id="collect-the-inputs">Collect the inputs</h2>
+<p>Start from the Incoterms rule on the purchase order, because it decides which costs are already in the supplier price. Under EXW almost nothing is; under DDP the seller carries most of it, including import duty.</p>
+<p>For one shipment, gather:</p>
+<ul><li>Supplier invoice value per line, currency, and Incoterms rule.</li><li>Quantity, gross weight and volume per line (from the packing list).</li><li>International freight quote or invoice, and what it includes.</li><li>Cargo insurance cost, if bought.</li><li>Origin charges not in the supplier price: pickup, export clearance, origin terminal fees.</li><li>Destination charges: terminal handling, port or airport fees, storage if any, delivery order fees.</li><li>Customs broker or clearing agent fee.</li><li>Import duty: the tariff code of each product and the duty rate that applies. Rates depend on the code, the country of origin, any trade agreement and the date. The agent must not guess a rate. Ask the user for it, or tell them to look it up in the official tariff of the import country or ask their customs broker.</li><li>Other import taxes and whether the user can recover them. Many countries charge VAT or GST on imports that a registered business can reclaim; whether that applies depends on the country and the user's registration. Ask them or their accountant.</li><li>Inland transport to the warehouse.</li><li>Bank charges and the exchange rate actually paid, or the rate the user will budget at.</li></ul>
+<h2 id="the-calculation">The calculation</h2>
+<pre><code class="language-text">goods_value        = sum of supplier line values, converted to home currency
+customs_value      = goods_value plus the freight and insurance the import
+                     country includes in its customs value (check the rule:
+                     some countries value goods with freight and insurance to
+                     the border, others on the price paid without international freight)
+duty               = customs_value x duty_rate   (per tariff line)
+landed_total       = goods_value + freight + insurance + origin charges
+                     + duty + non-recoverable taxes + broker fee
+                     + destination charges + inland delivery + bank charges
+landed_per_unit    = landed_total allocated to each line / quantity of that line
+landed_cost_factor = landed_total / goods_value</code></pre>
+<p>Recoverable import VAT or GST is cash out of the door but not a cost, so leave it out of the landed cost and track it as a cash item. Non-recoverable taxes go in.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>All numbers are hypothetical. One product, 2,000 units at 5.00 FOB, so goods value 10,000. Say freight is 1,200 and insurance 60. Say the import country values goods including freight and insurance, and the user's broker confirms a duty rate of 8% for this code.</p>
+<pre><code class="language-text">customs value   10,000 + 1,200 + 60 = 11,260
+duty            11,260 x 8%          =    900.80
+broker fee                            =    150
+destination charges                   =    220
+inland delivery                       =    300
+bank charges                          =     40
+landed total    10,000 + 1,200 + 60 + 900.80 + 150 + 220 + 300 + 40 = 12,870.80
+per unit        12,870.80 / 2,000     =      6.44
+factor          12,870.80 / 10,000    =      1.29</code></pre>
+<p>The unit that cost 5.00 on the invoice costs about 6.44 in the warehouse.</p>
+<h2 id="splitting-shared-costs-across-products">Splitting shared costs across products</h2>
+<p>When a shipment holds several products, each shared cost needs an allocation basis. Pick the basis that drives that cost:</p>
+<div class="table"><table><thead><tr><th>Cost</th><th>Usual basis</th></tr></thead><tbody><tr><td>Sea freight in a shared container</td><td>Volume</td></tr><tr><td>Air or courier freight</td><td>Chargeable weight</td></tr><tr><td>Insurance</td><td>Value</td></tr><tr><td>Duty</td><td>Its own tariff line, never spread</td></tr><tr><td>Broker fee, bank charges</td><td>Value, or equally per line, as the user prefers</td></tr><tr><td>Inland delivery</td><td>Volume or weight</td></tr></tbody></table></div>
+<p>Hypothetical: product A is 1,000 units worth 4,000 taking 2.0 cubic metres; product B is 500 units worth 6,000 taking 1.0 cubic metre. Freight of 900 split by volume gives A 600 (0.60 per unit) and B 300 (0.60 per unit). Split by value it gives A 360 (0.36 per unit) and B 540 (1.08 per unit). Product A fills two thirds of the space but holds only 40% of the value, so a value split undercosts A and overcosts B. Show the user the basis used.</p>
+<h2 id="checks-and-traps">Checks and traps</h2>
+<ul><li><strong>Missing lines.</strong> Compare every invoice from forwarder, broker and carrier to the list above. Late invoices, such as storage or a customs inspection fee, arrive weeks after the goods.</li><li><strong>Exchange rate.</strong> Use the rate actually paid on each invoice where known. For a budget, state the rate and test a move of a few percent either way.</li><li><strong>Estimate versus actual.</strong> Build an estimate before ordering, then rerun with actual invoices after arrival and record the difference.</li><li><strong>Duty basis.</strong> If the rule for customs value is unclear, ask the broker. Applying duty to the wrong value is a common error in both directions.</li><li><strong>Duty type.</strong> Not every tariff line is a simple percentage. Some charge a fixed amount per kilo, litre or unit, or a mix of both, and some origins attract extra duties such as anti-dumping or safeguard duties. Ask the broker for every duty that applies to the code and the origin, not only the headline rate.</li><li><strong>Tax on tax.</strong> Many countries charge import VAT or GST on a base that includes freight and duty, so a tax the user cannot recover is larger than the goods value alone suggests. Check the import country's rule.</li><li><strong>Damage and shortage.</strong> Units lost in transit raise the cost of the units received. Divide by units received, and record any claim separately.</li></ul>
+<h2 id="report">Report</h2>
+<p>Give a table per product: units, goods value, each cost line, landed total, landed per unit and factor, with the allocation basis named and any estimated line marked. Note which figures came from the user or a broker and which are assumptions. Remind the user that duty and tax figures must be confirmed with their customs broker or the official tariff.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/supply-chain-skills --skill landed-cost-calculator</code></pre><p>Or copy the <code>skills/landed-cost-calculator</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#collect-the-inputs">Collect the inputs</a></li><li><a href="#the-calculation">The calculation</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#splitting-shared-costs-across-products">Splitting shared costs across products</a></li><li><a href="#checks-and-traps">Checks and traps</a></li><li><a href="#report">Report</a></li></ul></div>
+<div class="box"><h2>More Supply Chain Skills</h2><ul><li><a href="../freight-quote-comparison/">Freight Quote Comparison: Air, Courier, LCL or FCL</a></li><li><a href="../goods-receipt-matching/">Goods Receipt Checks and Three-Way Invoice Match</a></li><li><a href="../incoterms-selection/">Incoterms Selection: FOB, CIF, FCA, DAP, DDP and EXW Explained</a></li><li><a href="../lead-time-tracker/">Supplier Lead Time Tracker</a></li><li><a href="../open-po-expediting/">Open PO Expediting and Late Order Follow-Up</a></li><li><a href="../order-quantity-planner/">Order Quantity Planner: EOQ, MOQ and Price Breaks</a></li><li><a href="../purchase-demand-forecast/">Demand Forecasting for Purchasing</a></li><li><a href="../purchase-order-writer/">Purchase Order Writer and PO Template</a></li><li><a href="../reorder-point-calculator/">Reorder Point and Safety Stock Calculator</a></li><li><a href="../rfq-quote-comparison/">RFQ Template and Supplier Quote Comparison</a></li><li><a href="../supplier-negotiation-prep/">Supplier Negotiation Prep: Price Increases and Renewals</a></li><li><a href="../supplier-onboarding-checklist/">Supplier Onboarding Checklist and Vendor Setup</a></li><li><a href="../supplier-performance-review/">Supplier Performance Review: OTIF, PPM and KPIs</a></li><li><a href="../supplier-risk-review/">Supplier Risk Assessment and Risk Register</a></li><li><a href="../supplier-selection-scorecard/">Supplier Selection Scorecard: Weighted Evaluation Matrix</a></li><li><a href="../supplier-sourcing-shortlist/">How to Find Suppliers: Sourcing Shortlist</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

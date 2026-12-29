@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demand Forecasting for Purchasing: free agent skill | Supply Chain Skills</title>
+<meta name="description" content="Builds a simple, honest demand forecast for buying decisions from sales or usage history, cleaning out stockouts and one-off orders, using moving averages,...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/supply-chain-skills/skill/purchase-demand-forecast/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Supply Chain Skills">
+<meta property="og:title" content="Demand Forecasting for Purchasing: free agent skill | Supply Chain Skills">
+<meta property="og:description" content="Builds a simple, honest demand forecast for buying decisions from sales or usage history, cleaning out stockouts and one-off orders, using moving averages, seasonal indexes and known events, and...">
+<meta property="og:url" content="https://asimcreative.github.io/supply-chain-skills/skill/purchase-demand-forecast/">
+<meta property="og:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Supply Chain Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/supply-chain-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4a5c'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/supply-chain-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Demand Forecasting for Purchasing","name":"Demand Forecasting for Purchasing","description":"Builds a simple, honest demand forecast for buying decisions from sales or usage history, cleaning out stockouts and one-off orders, using moving averages, seasonal indexes and known events, and tracking forecast error and bias so the buyer knows how far to trust it. Use when someone asks \"how much will we sell next month\", \"forecast demand for purchasing\", \"how do I plan stock for the season\", \"moving average forecast\", \"forecast accuracy\", or must decide quantities for a long lead time order.","url":"https://asimcreative.github.io/supply-chain-skills/skill/purchase-demand-forecast/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"purchase demand forecast, supply-chain, supply-chain-management, procurement, purchasing, supplier-management","isPartOf":{"@type":"CreativeWork","name":"Supply Chain Skills","url":"https://asimcreative.github.io/supply-chain-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/supply-chain-skills/skill/purchase-demand-forecast/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Supply Chain Skills","item":"https://asimcreative.github.io/supply-chain-skills/"},{"@type":"ListItem","position":2,"name":"Demand Forecasting for Purchasing","item":"https://asimcreative.github.io/supply-chain-skills/skill/purchase-demand-forecast/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Supply Chain Skills</a> / Demand Forecasting for Purchasing</nav>
+<h1>Demand Forecasting for Purchasing</h1>
+<p>Builds a simple, honest demand forecast for buying decisions from sales or usage history, cleaning out stockouts and one-off orders, using moving averages, seasonal indexes and known events, and tracking forecast error and bias so the buyer knows how far to trust it. Use when someone asks &quot;how much will we sell next month&quot;, &quot;forecast demand for purchasing&quot;, &quot;how do I plan stock for the season&quot;, &quot;moving average forecast&quot;, &quot;forecast accuracy&quot;, or must decide quantities for a long lead time order.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/supply-chain-skills/blob/main/skills/purchase-demand-forecast/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> Duty rates, import taxes, customs rules, sanctions lists and trade terms differ by country and change over time. These skills explain methods; they do not give legal, tax or customs advice. Check the official sources and confirm with a licensed customs broker, accountant or lawyer before acting.</p>
+<div class="layout">
+<article class="skill">
+<p>Buyers commit money weeks or months before the demand shows up. A forecast for buying does not need to be clever. It needs to be clean, explainable, updated on a rhythm and paired with a measure of how wrong it tends to be. This skill builds that from the user's own history and hands the numbers to the reorder point and order quantity work.</p>
+<h2 id="start-with-questions">Start with questions</h2>
+<ul><li>What is being forecast, and at what level: item, item per warehouse, product family? Buying decisions usually need item per stocking location.</li><li>Time bucket: weeks or months. It should be shorter than the lead time.</li><li>How far ahead: at least the lead time plus the time until the next order.</li><li>History available: how many months, and does it record sales (what customers took) or demand (what they wanted, including orders lost to stockouts)?</li><li>Known future events: promotions, price changes, new customers, lost customers, product launches or phase-outs, holidays that move each year.</li><li>Who uses the forecast, and who can override it.</li></ul>
+<h2 id="clean-the-history">Clean the history</h2>
+<p>Raw sales are a poor guide until they are cleaned. Keep a log of every change.</p>
+<ol><li><strong>Stockouts.</strong> Weeks with zero or low stock show low sales because there was nothing to sell. Replace them with an estimate, such as the average of nearby normal periods, and mark them.</li><li><strong>One-off orders.</strong> A single large project order that will not repeat should come out of the base and be planned on its own.</li><li><strong>Promotions.</strong> Note the lift in promoted periods. Use the base without the lift for normal periods.</li><li><strong>Returns and corrections.</strong> Net them out in the period of the original sale where possible.</li><li><strong>Item changes.</strong> When a product replaces an older one, join the histories, after the user confirms the two are true substitutes.</li></ol>
+<h2 id="pick-a-simple-method">Pick a simple method</h2>
+<div class="table"><table><thead><tr><th>Situation</th><th>Method</th></tr></thead><tbody><tr><td>Stable demand, no season</td><td>Moving average of the last 3 to 6 periods</td></tr><tr><td>Demand drifting up or down</td><td>Weighted average favouring recent periods, or add a trend term</td></tr><tr><td>Clear yearly pattern</td><td>Base level times a seasonal index per period</td></tr><tr><td>Few sales, many zero periods</td><td>Forecast total over the lead time rather than per period</td></tr><tr><td>New item, no history</td><td>A similar item's history, scaled by the user's judgement</td></tr></tbody></table></div>
+<p>A seasonal index compares a period with the average period. If the same month sold 600 last year while the monthly average was 500, its index is 1.2. A forecast for that month is the current base level times 1.2. Use at least two years of history before trusting an index, and check that the pattern repeats.</p>
+<h2 id="measure-error-and-bias">Measure error and bias</h2>
+<p>Every forecast should come with its record. Compare past forecasts with what actually happened, using the method you plan to use.</p>
+<p>Hypothetical monthly sales, January to June: 400, 420, 380, 450, 470, 460. A 3-month moving average forecasts each month from the three before it:</p>
+<pre><code class="language-text">month  forecast                 actual  error (actual - forecast)
+Apr    (400+420+380)/3 = 400.0  450     +50.0
+May    (420+380+450)/3 = 416.7  470     +53.3
+Jun    (380+450+470)/3 = 433.3  460     +26.7
+
+mean absolute error   (50.0 + 53.3 + 26.7) / 3 = about 43.3
+mean absolute % error (11.1% + 11.3% + 5.8%) / 3 = about 9.4%
+bias                  every error is positive: the forecast runs low</code></pre>
+<p>All three errors point the same way. A plain moving average lags behind demand that is growing. Say so, and either add a trend or weight recent months more. Error size tells the planner how much safety stock is needed; bias tells them the method is wrong.</p>
+<p>Track at least these: mean absolute error in units, a percentage error for comparing items, and bias as the running sum of errors. Percentage errors break down on low-volume items, where a sale of 1 against a forecast of 2 is 100% off; use units for those.</p>
+<h2 id="judgement-overrides">Judgement overrides</h2>
+<p>People know things the history does not: a large customer is leaving, a competitor shut down. Allow overrides, but record who changed what and why, then measure later whether the override made the forecast better or worse. Overrides that keep making it worse should stop.</p>
+<h2 id="hand-off">Hand-off</h2>
+<p>Give a forecast table per item and period, the method and cleaning log, the error measures, the bias direction and a one-line note on confidence. Pass average demand and the error spread to the reorder-point-calculator skill. Point out items where the forecast is weak and a buying decision is large, since those deserve a person's review. Do not change figures in the user's planning system yourself; provide them for the user to load.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/supply-chain-skills --skill purchase-demand-forecast</code></pre><p>Or copy the <code>skills/purchase-demand-forecast</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#start-with-questions">Start with questions</a></li><li><a href="#clean-the-history">Clean the history</a></li><li><a href="#pick-a-simple-method">Pick a simple method</a></li><li><a href="#measure-error-and-bias">Measure error and bias</a></li><li><a href="#judgement-overrides">Judgement overrides</a></li><li><a href="#hand-off">Hand-off</a></li></ul></div>
+<div class="box"><h2>More Supply Chain Skills</h2><ul><li><a href="../freight-quote-comparison/">Freight Quote Comparison: Air, Courier, LCL or FCL</a></li><li><a href="../goods-receipt-matching/">Goods Receipt Checks and Three-Way Invoice Match</a></li><li><a href="../incoterms-selection/">Incoterms Selection: FOB, CIF, FCA, DAP, DDP and EXW Explained</a></li><li><a href="../landed-cost-calculator/">Landed Cost Calculator for Imported Goods</a></li><li><a href="../lead-time-tracker/">Supplier Lead Time Tracker</a></li><li><a href="../open-po-expediting/">Open PO Expediting and Late Order Follow-Up</a></li><li><a href="../order-quantity-planner/">Order Quantity Planner: EOQ, MOQ and Price Breaks</a></li><li><a href="../purchase-order-writer/">Purchase Order Writer and PO Template</a></li><li><a href="../reorder-point-calculator/">Reorder Point and Safety Stock Calculator</a></li><li><a href="../rfq-quote-comparison/">RFQ Template and Supplier Quote Comparison</a></li><li><a href="../supplier-negotiation-prep/">Supplier Negotiation Prep: Price Increases and Renewals</a></li><li><a href="../supplier-onboarding-checklist/">Supplier Onboarding Checklist and Vendor Setup</a></li><li><a href="../supplier-performance-review/">Supplier Performance Review: OTIF, PPM and KPIs</a></li><li><a href="../supplier-risk-review/">Supplier Risk Assessment and Risk Register</a></li><li><a href="../supplier-selection-scorecard/">Supplier Selection Scorecard: Weighted Evaluation Matrix</a></li><li><a href="../supplier-sourcing-shortlist/">How to Find Suppliers: Sourcing Shortlist</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>
