@@ -6,6 +6,8 @@
 
 **[Browse and search the skills on the website](https://asimcreative.github.io/supply-chain-skills/)**
 
+If these skills save you time, a ⭐ star on GitHub helps other people find them.
+
 > **Note:** Duty rates, import taxes, customs rules, sanctions lists and trade terms differ by country and change over time. These skills explain methods; they do not give legal, tax or customs advice. Check the official sources and confirm with a licensed customs broker, accountant or lawyer before acting.
 
 ## Install
